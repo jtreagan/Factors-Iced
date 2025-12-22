@@ -47,7 +47,10 @@ impl Factors {
     pub fn update(&mut self, msg: Message) {
         match msg {
             Message::InputChanged(s) => self.num = s.parse::<i128>().unwrap_or(0),
-            Message::CalculateFactors => self.factorsvec = numtheory::findfctr_pairs(self.num),
+            Message::CalculateFactors => {
+                self.factorsvec = numtheory::findfctr_pairs(self.num);
+                println!("Factors of {} are: {:?}", self.num, self.factorsvec);
+            },
         }
     }
 }
@@ -58,15 +61,13 @@ impl Factors {
 //region View
 
 impl Factors {
-    pub fn view(&self) -> Element<Message> {
+    pub fn view(&self) -> Element<'_,Message> {
         let content = column![
             text("Find the Factors of a Number \n").size(30),
 
             text_input("Number to Factor", &self.num.to_string()).on_input(Message::InputChanged),
 
             button("Calculate Factors").on_press(Message::CalculateFactors),
-
-
         ].padding(20).spacing(10);
 
         container(content)
