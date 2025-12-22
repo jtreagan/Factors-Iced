@@ -62,12 +62,20 @@ impl Factors {
 
 impl Factors {
     pub fn view(&self) -> Element<'_,Message> {
+        let factors_text = if self.factorsvec.is_empty() {
+            String::from("No factors calculated yet.")
+        } else {
+            format!("Factors: {:?}", self.factorsvec)
+        };
+
         let content = column![
             text("Find the Factors of a Number \n").size(30),
 
             text_input("Number to Factor", &self.num.to_string()).on_input(Message::InputChanged),
 
             button("Calculate Factors").on_press(Message::CalculateFactors),
+
+            text(factors_text).size(20),
         ].padding(20).spacing(10);
 
         container(content)
