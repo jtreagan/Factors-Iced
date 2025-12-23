@@ -1,7 +1,11 @@
 [package]
-name = "factors2"
+name = "factors_iced"
 version = "0.1.0"
 edition = "2024"
+authors = ["John T. Reagan"]
+license = "MIT"
+description = "Find all the factors of any integer."
+#repository = "https://github.com/jtreagan/lib_file"
 
 [dependencies]
 iced = "0.14.0"

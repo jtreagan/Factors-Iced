@@ -1,8 +1,19 @@
 use factors2::Factors;
 
-fn main() -> iced::Result {
+//fn main() -> iced::Result {
 
-    iced::run(Factors::update, Factors::view)
+    //iced::run(Factors::update, Factors::view)
+//}
+
+
+fn main() -> iced::Result {
+    iced::application(Factors::new, Factors::update, Factors::view)
+        .title("Factors Finder")
+        .window(iced::window::Settings {
+            size: iced::Size::new(500.0, 400.0),
+            ..Default::default()
+        })
+        .run()
 }
 
 

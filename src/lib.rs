@@ -1,8 +1,19 @@
-
-
 use iced::widget::{button, column, container, text, text_input};
 use iced::{Element, Length};
 
+
+// todo: Add an exit button.
+// todo: Start with a live cursor in the input field.
+// todo: Eliminate the initial '0' in the input field.
+// todo: Can the sizes of the widgets be made dynamic?
+// todo: What about RTF features like bold, italic, underline, etc.?
+// todo: Can it go to calculate the factors mode when the Enter key is pressed?
+// todo: Create a two column display for the factors.
+// todo: Make the display scrollable.
+// todo: Make the window a little deeper.
+// todo: Clear the input field once the factors are displayed.
+
+// todo: Right now the input field is too long for what's needed.
 
 
 //region State
@@ -49,7 +60,7 @@ impl Factors {
             Message::InputChanged(s) => self.num = s.parse::<i128>().unwrap_or(0),
             Message::CalculateFactors => {
                 self.factorsvec = numtheory::findfctr_pairs(self.num);
-                println!("Factors of {} are: {:?}", self.num, self.factorsvec);
+                println!("\n The factors of {} are: {:?} \n", self.num, self.factorsvec);
             },
         }
     }
@@ -62,26 +73,40 @@ impl Factors {
 
 impl Factors {
     pub fn view(&self) -> Element<'_,Message> {
+
+        // region Prep a string to display the factors.
+
         let factors_text = if self.factorsvec.is_empty() {
             String::from("No factors calculated yet.")
         } else {
             format!("Factors: {:?}", self.factorsvec)
         };
 
-        let content = column![
-            text("Find the Factors of a Number \n").size(30),
+        // endregion
 
-            text_input("Number to Factor", &self.num.to_string()).on_input(Message::InputChanged),
+
+
+        let content = column![
+            text("Find the Factors of a Number \n").size(30)
+            .width(Length::Fill)
+            .align_x(iced::alignment::Horizontal::Center),
+
+            text_input("Number to Factor", &self.num.to_string()).on_input(Message::InputChanged)
+            .width(400),
 
             button("Calculate Factors").on_press(Message::CalculateFactors),
 
-            text(factors_text).size(20),
-        ].padding(20).spacing(10);
+            text(factors_text).size(20)
+
+        ]
+        .align_x(iced::alignment::Horizontal::Center)
+        .padding(20)
+        .spacing(10);
 
         container(content)
             .width(Length::Fill)
             .height(Length::Fill)
-            .center_x(200)
+            .center_x(Length::Fill)
             .into()
 
     }

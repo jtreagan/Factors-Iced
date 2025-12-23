@@ -759,7 +759,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "factors2"
+name = "factors_iced"
 version = "0.1.0"
 dependencies = [
  "iced",
